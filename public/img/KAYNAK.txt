@@ -1,0 +1,27 @@
+Fotoğraflar Unsplash'ten alınmıştır (lisans: https://unsplash.com/license).
+
+urunler/masa-lambasi.jpg  https://images.unsplash.com/photo-1507473885765-e6ed057f782c
+urunler/seramik-abajur.jpg  https://images.unsplash.com/photo-1580130281320-0ef0754f2bf7
+urunler/sarkit-lamba.jpg  https://images.unsplash.com/photo-1513506003901-1e6a229e2d15
+urunler/seramik-kupa.jpg  https://images.unsplash.com/photo-1514228742587-6b1558fcca3d
+urunler/french-press.jpg  https://images.unsplash.com/photo-1519082274554-1ca37fb8abb7
+urunler/celik-caydanlik.jpg  https://images.unsplash.com/photo-1594213114663-d94db9b17125
+urunler/seramik-tabak.jpg  https://images.unsplash.com/photo-1578749556568-bc2c40e68b61
+urunler/seramik-bardak.jpg  https://images.unsplash.com/photo-1610701596007-11502861dcfa
+urunler/seramik-vazo.jpg  https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c
+urunler/sukulent.jpg  https://images.unsplash.com/photo-1485955900006-10f4d324d411
+urunler/bardak-mum.jpg  https://images.unsplash.com/photo-1603006905003-be475563bc59
+urunler/duvar-saati.jpg  https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c
+urunler/spiral-defter.jpg  https://images.unsplash.com/photo-1531346878377-a5be20888e57
+urunler/kuru-boya.jpg  https://images.unsplash.com/photo-1513542789411-b6a5d4f31634
+urunler/tukenmez-kalem.jpg  https://images.unsplash.com/photo-1585336261022-680e295ce3fe
+urunler/kablosuz-fare.jpg  https://images.unsplash.com/photo-1527864550417-7fd91fc51a46
+urunler/kablosuz-kulaklik.jpg  https://images.unsplash.com/photo-1505740420928-5e560c06d30e
+urunler/kablolu-kulaklik.jpg  https://images.unsplash.com/photo-1484704849700-f032a568e944
+urunler/raf-hoparlor.jpg  https://images.unsplash.com/photo-1545454675-3531b543be5d
+urunler/sirt-cantasi.jpg  https://images.unsplash.com/photo-1553062407-98eeb64c6a62
+urunler/deri-sirt-cantasi.jpg  https://images.unsplash.com/photo-1622560480605-d83c853bc5c3
+urunler/bez-canta.jpg  https://images.unsplash.com/photo-1544816155-12df9643f363
+urunler/celik-matara.jpg  https://images.unsplash.com/photo-1602143407151-7111542de6e8
+urunler/deri-cuzdan.jpg  https://images.unsplash.com/photo-1627123424574-724758594e93
+vitrin.jpg  https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e
