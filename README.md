@@ -30,6 +30,7 @@ Küçük bir mağazanın temel akışını uçtan uca göstermek: ürünleri inc
 ## Belgeler
 
 - [API belgesi](docs/API.md)
+- [ER diyagramı](docs/ER.md)
 - [Test belgesi](docs/TEST.md)
 
 ## Çalıştırma
@@ -77,7 +78,7 @@ Testler gerçek sunucuyu geçici bir veri klasörü ve boş bir portla başlatı
 | `public/js/sayfalar/` | Sayfalar |
 | `admin/` | Yönetim paneli (yalnızca yöneticiye gönderilir) |
 | `test/` | Otomatik testler |
-| `docs/` | API ve test belgeleri |
+| `docs/` | API, ER diyagramı ve test belgeleri |
 | `data/` | Veritabanı ve yüklenen görseller (depoya eklenmez) |
 
 ## Yayına alma
