@@ -1,6 +1,36 @@
 # b2c
 
-E-ticaret sitesi. Node.js ve Node'un yerleşik SQLite veritabanıyla çalışır, ek paket kurulumu gerekmez.
+Ev, çalışma masası ve yol ürünleri satan bir e-ticaret sitesi. İnternet programlama dersi projesidir; ürünler, markalar ve ödeme örnektir.
+
+## Amaç
+
+Küçük bir mağazanın temel akışını uçtan uca göstermek: ürünleri inceleme, sepet, sipariş, sipariş takibi ve yönetim. Fiyat, stok ve kupon hesabı sunucuda yapılır.
+
+## Hedef kullanıcılar
+
+- Ev, çalışma masası ve yol ürünlerini telefondan ya da bilgisayardan alışveriş yaparak edinmek isteyen Türkçe konuşan bireysel müşteriler
+- Ürün, stok ve siparişleri tek panelden yöneten küçük mağaza yöneticisi
+
+## Roller
+
+| Rol | Yapabildikleri |
+| --- | --- |
+| Ziyaretçi | Ürünleri arama, filtreleme, sepete ekleme, üye olma |
+| Müşteri | Sipariş verme, takip ve iptal, adresler, favoriler, teslim aldığı ürüne yorum |
+| Yönetici | Ürün, kategori ve sipariş yönetimi, müşteri listesi, raporlar |
+
+## Teknolojiler
+
+- Sunucu: Node.js, yerleşik `node:http` (framework yok), JSON API
+- Veritabanı: SQLite (`node:sqlite`)
+- İstemci: HTML, CSS ve JavaScript (ES modülleri, `fetch`, History API)
+- Test: `node:test`
+- Ek npm paketi yoktur.
+
+## Belgeler
+
+- [API belgesi](docs/API.md)
+- [Test belgesi](docs/TEST.md)
 
 ## Çalıştırma
 
@@ -26,19 +56,48 @@ Yönetim paneli: http://localhost:3000/admin
 - Aynı ağdaki telefondan denemek için sunucuyu `HOST=0.0.0.0` ortam değişkeniyle başlat.
 - "Şifremi Unuttum" bağlantısı, e-posta servisi olmadığı için sunucu penceresine yazılır.
 
+## Test
+
+```
+npm test
+```
+
+Testler gerçek sunucuyu geçici bir veri klasörü ve boş bir portla başlatır; `data/` klasörüne dokunmaz. Kapsam ve son sonuçlar [docs/TEST.md](docs/TEST.md) dosyasındadır.
+
 ## Klasörler
 
 | Yol | İçerik |
 | --- | --- |
 | `server.js` | Sunucu, dosya gönderimi, `/admin` yetki kontrolü |
-| `lib/api.js` | Doğrulama, sepet, sipariş ve yönetim kuralları |
-| `lib/db.js`, `lib/ornek-veri.js` | Tablolar ve örnek veri |
-| `public/` | Mağaza arayüzü |
+| `lib/api.js` | Yolları birleştirme, yetki ve hata yanıtları |
+| `lib/katalog.js`, `siparis.js`, `uyelik.js`, `hesap.js`, `yonetim.js` | Alan kuralları ve API yolları |
+| `lib/oturum.js`, `koken.js`, `dogrulama.js`, `hata.js`, `sabitler.js` | Oturum, CSRF denetimi ve ortak yardımcılar |
+| `lib/db.js`, `goc.js`, `ornek-veri.js` | Tablolar, eski veritabanını taşıma, örnek veri |
+| `public/js/app.js` | Mağaza arayüzünün girişi ve yol tablosu |
+| `public/js/sayfalar/` | Sayfalar |
 | `admin/` | Yönetim paneli (yalnızca yöneticiye gönderilir) |
-| `data/` | Veritabanı ve yüklenen görseller |
+| `test/` | Otomatik testler |
+| `docs/` | API ve test belgeleri |
+| `data/` | Veritabanı ve yüklenen görseller (depoya eklenmez) |
 
-## Yayına almadan önce
+## Yayına alma
 
-Örnek hesapların parolalarını değiştir, HTTPS arkasında `HTTPS=1` ile çalıştır, iletişim ve sosyal medya bağlantılarını güncelle, gerçek ödeme ve e-posta servisi bağla.
+| Ortam değişkeni | Varsayılan | Açıklama |
+| --- | --- | --- |
+| `HOST` | `127.0.0.1` | Dışarıdan erişim için `0.0.0.0` |
+| `PORT` | `3000` | Dinlenen port |
+| `HTTPS` | boş | HTTPS vekil sunucusu arkasında `1`: çerez `Secure` olur, `X-Forwarded-Host` kabul edilir |
+| `YONETICI_PAROLA` | boş | Her açılışta yönetici parolası bu değer yapılır |
+| `B2C_VERI` | `data/` | Veritabanı ve görsellerin klasörü; kalıcı bir diskte olmalıdır |
+
+```
+HOST=0.0.0.0 HTTPS=1 YONETICI_PAROLA='uzun-ve-gizli-bir-parola' npm start
+```
+
+- `HTTPS=1` iken `YONETICI_PAROLA` verilmezse yöneticiye her açılışta rastgele bir parola atanır ve panele kimse giremez.
+- Örnek müşteri hesabının parolası bu belgede yazılıdır ve yayında da geçerlidir; gerekirse değiştirin.
+- Güncellemeden önce veri klasörünü yedekleyin. Eski veritabanı ilk açılışta otomatik taşınır; taşınmış veritabanı eski sürümle sipariş alamaz.
+- HTTPS'i Node sunucusu sağlamaz; vekil sunucu ya da barındırma hizmeti sağlamalıdır.
+- Gerçek satış için ödeme ve e-posta servisi bağlanmalı, iletişim ve sosyal medya bağlantıları güncellenmelidir.
 
 Ürün fotoğrafları Unsplash'ten alındı, kaynak listesi `public/img/KAYNAK.txt` dosyasında.
